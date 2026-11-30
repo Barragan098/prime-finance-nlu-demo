@@ -1,0 +1,206 @@
+[
+  {
+    "id": "expense_basic",
+    "category": "supported",
+    "text": "gastei 80 merc",
+    "expected": {
+      "name": "expense",
+      "amount": "80",
+      "desc": "mercado"
+    }
+  },
+  {
+    "id": "expense_comma",
+    "category": "supported",
+    "text": "Gastei 50,25 no mercado",
+    "expected": {
+      "name": "expense",
+      "amount": "50.25",
+      "desc": "no mercado"
+    }
+  },
+  {
+    "id": "expense_last",
+    "category": "supported",
+    "text": "comprei livro 25",
+    "expected": {
+      "name": "expense",
+      "amount": "25",
+      "desc": "livro"
+    }
+  },
+  {
+    "id": "income_basic",
+    "category": "supported",
+    "text": "entrou 1000 pix",
+    "expected": {
+      "name": "income",
+      "amount": "1000",
+      "desc": "pix"
+    }
+  },
+  {
+    "id": "income_short",
+    "category": "supported",
+    "text": "recebi 500",
+    "expected": {
+      "name": "income",
+      "amount": "500"
+    }
+  },
+  {
+    "id": "installments",
+    "category": "supported",
+    "text": "gastei 300 em 3x mercado",
+    "expected": {
+      "name": "add_installments",
+      "amount_total": "300",
+      "installments": "3",
+      "desc": "mercado"
+    }
+  },
+  {
+    "id": "recurring",
+    "category": "supported",
+    "text": "todo mês aluguel 1200 no dia 1",
+    "expected": {
+      "name": "add_recurring_payment",
+      "amount": "1200",
+      "day": "1",
+      "desc": "aluguel",
+      "periodo": "mensal"
+    }
+  },
+  {
+    "id": "recurring_explicit",
+    "category": "supported",
+    "text": "pagamento recorrente de 150 todo dia 10",
+    "expected": {
+      "name": "add_recurring_payment",
+      "amount": "150",
+      "day": "10",
+      "periodo": "mensal"
+    }
+  },
+  {
+    "id": "balance_day",
+    "category": "supported",
+    "text": "qual meu saldo hoje",
+    "expected": {
+      "name": "get_balance",
+      "escopo": "dia"
+    }
+  },
+  {
+    "id": "balance_week",
+    "category": "supported",
+    "text": "saldo da semana",
+    "expected": {
+      "name": "get_balance",
+      "escopo": "semana"
+    }
+  },
+  {
+    "id": "balance_all",
+    "category": "supported",
+    "text": "saldo total",
+    "expected": {
+      "name": "get_balance",
+      "escopo": "tudo"
+    }
+  },
+  {
+    "id": "spaces",
+    "category": "supported",
+    "text": "  gastei   80   merc  ",
+    "expected": {
+      "name": "expense",
+      "amount": "80",
+      "desc": "mercado"
+    }
+  },
+  {
+    "id": "empty",
+    "category": "abstention",
+    "text": "",
+    "expected": null
+  },
+  {
+    "id": "unknown",
+    "category": "abstention",
+    "text": "olá mundo",
+    "expected": null
+  },
+  {
+    "id": "unrelated",
+    "category": "abstention",
+    "text": "qual a previsão do tempo",
+    "expected": null
+  },
+  {
+    "id": "negation",
+    "category": "challenge",
+    "text": "não gastei 80 mercado",
+    "expected": null
+  },
+  {
+    "id": "hypothetical",
+    "category": "challenge",
+    "text": "se eu gastei 80 mercado",
+    "expected": null
+  },
+  {
+    "id": "two_intents",
+    "category": "challenge",
+    "text": "gastei 80 mercado e recebi 50 pix",
+    "expected": null
+  },
+  {
+    "id": "dot_decimal",
+    "category": "challenge",
+    "text": "gastei 50.25 mercado",
+    "expected": {
+      "name": "expense",
+      "amount": "50.25",
+      "desc": "mercado"
+    }
+  },
+  {
+    "id": "thousands",
+    "category": "challenge",
+    "text": "gastei 1.234,56 mercado",
+    "expected": {
+      "name": "expense",
+      "amount": "1234.56",
+      "desc": "mercado"
+    }
+  },
+  {
+    "id": "invalid_day",
+    "category": "challenge",
+    "text": "pagamento recorrente de 150 todo dia 40",
+    "expected": null
+  },
+  {
+    "id": "zero_installments",
+    "category": "challenge",
+    "text": "gastei 300 em 0x mercado",
+    "expected": null
+  },
+  {
+    "id": "negative_amount",
+    "category": "challenge",
+    "text": "gastei -50 mercado",
+    "expected": null
+  },
+  {
+    "id": "currency_prefix",
+    "category": "challenge",
+    "text": "gastei R$ 80 mercado",
+    "expected": {
+      "name": "expense",
+      "amount": "80",
+      "desc": "mercado"
+    }
+  }
+]

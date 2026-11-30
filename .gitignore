@@ -1,0 +1,14 @@
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+*.zip
+*.pem
+*.key
+credentials/
+secrets/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
